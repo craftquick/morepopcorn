@@ -25,6 +25,24 @@
     });
   }
 
+  // Caught This Week breakout wall filter
+  var breakoutButtons = document.querySelectorAll("[data-breakout-filter]");
+  var breakoutCards = document.querySelectorAll(".breakout-card[data-breakout-group]");
+
+  breakoutButtons.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var group = btn.getAttribute("data-breakout-filter");
+      breakoutButtons.forEach(function (item) {
+        item.classList.toggle("is-active", item === btn);
+      });
+      breakoutCards.forEach(function (card) {
+        var cardGroup = card.getAttribute("data-breakout-group");
+        var show = group === "all" || cardGroup === group;
+        card.classList.toggle("is-hidden", !show);
+      });
+    });
+  });
+
   // HBO Harry Potter Season 1 episode filter
   var epButtons = document.querySelectorAll("[data-ep-filter]");
   var epCards = document.querySelectorAll(".episode-card[data-ep-group]");
@@ -131,12 +149,11 @@
     });
   }
 
-  // The Sunday Popcorn Drop email capture (strictly standalone for More Popcorn)
+  // 5 Hidden Details You Missed This Week email capture (strictly standalone for More Popcorn)
   var dropForm = document.getElementById("sunday-drop-form");
   var dropEmail = document.getElementById("sunday-drop-email");
   var dropStatus = document.getElementById("sunday-drop-status");
   var dropSubmit = document.getElementById("sunday-drop-submit");
-  var STORAGE_KEY = "morepopcorn_sunday_drop_subscribers";
   var EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
   function setFormStatus(message, isSuccess) {
@@ -148,58 +165,42 @@
     dropStatus.classList.toggle("is-error", !isSuccess);
   }
 
-  function saveLocalSubscription(email) {
-    try {
-      var raw = window.localStorage.getItem(STORAGE_KEY);
-      var list = raw ? JSON.parse(raw) : [];
-      if (!Array.isArray(list)) {
-        list = [];
-      }
-      if (list.indexOf(email) === -1) {
-        list.push(email);
-        window.localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
-        return false;
-      }
-      return true;
-    } catch (err) {
-      return false;
-    }
-  }
-
   if (dropForm && dropEmail && dropSubmit) {
+    var configuredEndpoint = (dropForm.getAttribute("data-endpoint") || "").trim();
+    if (!configuredEndpoint) {
+      dropEmail.disabled = true;
+      dropSubmit.disabled = true;
+      dropForm.classList.add("is-unconfigured");
+    }
+
     dropForm.addEventListener("submit", function (event) {
       event.preventDefault();
 
+      var endpoint = (dropForm.getAttribute("data-endpoint") || "").trim();
+      if (!endpoint) {
+        setFormStatus(
+          "Live email signup is awaiting dedicated More Popcorn newsletter endpoint activation. Follow @WatchMorePopcorn for weekly drops.",
+          false
+        );
+        return;
+      }
+
       var honeypot = dropForm.querySelector('input[name="website"]');
       if (honeypot && honeypot.value.trim() !== "") {
-        setFormStatus("Subscription recorded. Watch your inbox on Sunday morning.", true);
+        setFormStatus("Could not process submission.", false);
         dropForm.reset();
         return;
       }
 
       var email = dropEmail.value.trim().toLowerCase();
       if (!EMAIL_REGEX.test(email)) {
-        setFormStatus("Please enter a valid email address to join The Sunday Popcorn Drop.", false);
+        setFormStatus("Please enter a valid email address to join 5 Hidden Details You Missed This Week.", false);
         dropEmail.focus();
         return;
       }
 
-      var endpoint = (dropForm.getAttribute("data-endpoint") || "").trim();
       dropSubmit.disabled = true;
       dropSubmit.textContent = "Joining...";
-
-      if (!endpoint) {
-        var alreadySaved = saveLocalSubscription(email);
-        if (alreadySaved) {
-          setFormStatus(email + " is already confirmed for The Sunday Popcorn Drop.", true);
-        } else {
-          setFormStatus("Confirmed! " + email + " is queued for The Sunday Popcorn Drop.", true);
-        }
-        dropForm.reset();
-        dropSubmit.disabled = false;
-        dropSubmit.textContent = "Join the Sunday Drop";
-        return;
-      }
 
       fetch(endpoint, {
         method: "POST",
@@ -209,7 +210,7 @@
         },
         body: JSON.stringify({
           email: email,
-          list: "sunday-popcorn-drop",
+          list: "five-hidden-details-weekly",
           source: "morepopcorn.com"
         })
       })
@@ -217,7 +218,7 @@
           if (!res.ok) {
             throw new Error("HTTP " + res.status);
           }
-          setFormStatus("Confirmed! Watch for The Sunday Popcorn Drop on Sunday morning.", true);
+          setFormStatus("Confirmed! Watch for 5 Hidden Details You Missed This Week on Sunday morning.", true);
           dropForm.reset();
         })
         .catch(function () {
@@ -225,7 +226,7 @@
         })
         .finally(function () {
           dropSubmit.disabled = false;
-          dropSubmit.textContent = "Join the Sunday Drop";
+          dropSubmit.textContent = "Send Me the 5 Details";
         });
     });
   }

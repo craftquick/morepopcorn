@@ -547,8 +547,34 @@ input {
   background: linear-gradient(160deg, rgba(158, 27, 36, 0.16), var(--bg-elevated) 55%);
 }
 
+.episode-card.is-live {
+  border-color: rgba(244, 200, 82, 0.55);
+  background: linear-gradient(160deg, rgba(244, 200, 82, 0.11), rgba(158, 27, 36, 0.14) 55%, var(--bg-elevated));
+}
+
 .episode-card.is-hidden {
   display: none;
+}
+
+.ep-clue-count {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 0.4rem;
+  padding: 0.24rem 0.58rem;
+  border-radius: 6px;
+  background: rgba(9, 8, 12, 0.72);
+  border: 1px solid rgba(244, 200, 82, 0.26);
+  color: var(--gold-bright);
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+}
+
+.episode-card.is-live .ep-status {
+  background: rgba(244, 200, 82, 0.22);
+  color: var(--gold-bright);
+  border-color: rgba(244, 200, 82, 0.55);
 }
 
 .ep-top {
@@ -727,6 +753,48 @@ input {
 .btn-outline:hover {
   border-color: var(--gold-bright);
   background: rgba(244, 200, 82, 0.08);
+}
+
+/* Live Caught This Week Breakout Wall */
+.breakout-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.35rem;
+}
+
+.breakout-card {
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--bg-elevated);
+  border: 1px solid rgba(244, 200, 82, 0.26);
+  box-shadow: var(--shadow-card);
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.breakout-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--gold-bright);
+}
+
+.breakout-card.is-hidden {
+  display: none;
+}
+
+.breakout-card:hover .poster-frame img {
+  transform: scale(1.03);
+}
+
+.breakout-badge-live {
+  padding: 0.26rem 0.62rem;
+  border-radius: 6px;
+  background: rgba(158, 27, 36, 0.92);
+  border: 1px solid rgba(255, 89, 94, 0.55);
+  color: #fff6ea;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
 }
 
 /* Moneyball Breakdowns Grid */
@@ -933,16 +1001,45 @@ input {
   box-shadow: 0 0 0 3px rgba(244, 200, 82, 0.16);
 }
 
+.drop-input:disabled {
+  opacity: 0.62;
+  cursor: not-allowed;
+  border-color: rgba(244, 200, 82, 0.16);
+}
+
+.drop-form.is-unconfigured .btn-gold:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+  filter: grayscale(0.25);
+  transform: none;
+}
+
+.endpoint-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  width: fit-content;
+  padding: 0.34rem 0.75rem;
+  border-radius: 999px;
+  background: rgba(244, 200, 82, 0.12);
+  border: 1px solid rgba(244, 200, 82, 0.34);
+  color: var(--gold-primary);
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
 .form-note {
   margin: 0;
-  font-size: 0.78rem;
-  color: var(--ink-subtle);
+  font-size: 0.8rem;
+  color: var(--ink-muted);
 }
 
 .form-status {
   margin: 0;
   min-height: 1.35em;
-  font-size: 0.88rem;
+  font-size: 0.86rem;
   font-weight: 700;
 }
 
@@ -952,6 +1049,10 @@ input {
 
 .form-status.is-error {
   color: var(--crimson-bright);
+}
+
+.form-status.is-pending {
+  color: var(--gold-primary);
 }
 
 /* Breakdown Detail Modal */

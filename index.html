@@ -965,12 +965,14 @@
 
           <form
             id="sunday-drop-form"
-            class="drop-form is-unconfigured"
-            data-endpoint=""
-            data-provider="morepopcorn-standalone"
+            class="drop-form"
+            data-endpoint="https://docs.google.com/forms/d/e/1FAIpQLSe7SrCWu4k85pwWkC-PdFZJb2QDJ5IV8LKMhfYxlibc_bkydA/formResponse"
+            data-provider="google-forms"
+            data-email-field="entry.1433843162"
+            data-source-field="entry.1746831248"
             novalidate
           >
-            <span class="endpoint-status-pill">Newsletter Endpoint Pending Activation</span>
+            <span class="endpoint-status-pill">Free Weekly Sunday Dispatch</span>
             <label for="sunday-drop-email" class="sr-only">Email address</label>
             <input
               type="text"
@@ -986,21 +988,18 @@
                 name="email"
                 type="email"
                 class="drop-input"
-                placeholder="Signup opening soon (endpoint pending)"
+                placeholder="you@example.com"
                 autocomplete="email"
-                disabled
+                required
               />
-              <button type="submit" class="btn-gold" id="sunday-drop-submit" disabled>
-                Coming Soon
+              <button type="submit" class="btn-gold" id="sunday-drop-submit">
+                Send Me the 5 Details
               </button>
             </div>
             <p class="form-note">
-              Independent More Popcorn reader list. Live email capture will open as soon as our dedicated newsletter endpoint is connected.
+              Independent More Popcorn reader list. Free Sunday morning dispatch, unsubscribe anytime.
             </p>
-            <p id="sunday-drop-status" class="form-status is-pending" role="status" aria-live="polite">
-              Email signup is awaiting backend endpoint activation. Catch every weekly drop right now on
-              <a href="https://www.youtube.com/@WatchMorePopcorn" target="_blank" rel="noopener noreferrer" style="text-decoration: underline;">@WatchMorePopcorn</a>.
-            </p>
+            <p id="sunday-drop-status" class="form-status" role="status" aria-live="polite"></p>
           </form>
         </div>
       </div>

@@ -202,23 +202,54 @@
       dropSubmit.disabled = true;
       dropSubmit.textContent = "Joining...";
 
-      fetch(endpoint, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json"
-        },
-        body: JSON.stringify({
-          email: email,
-          list: "five-hidden-details-weekly",
-          source: "morepopcorn.com"
-        })
-      })
-        .then(function (res) {
+      var provider = (dropForm.getAttribute("data-provider") || "json").trim().toLowerCase();
+      var requestPromise;
+
+      if (provider === "google-forms") {
+        var emailField = (dropForm.getAttribute("data-email-field") || "").trim();
+        var sourceField = (dropForm.getAttribute("data-source-field") || "").trim();
+        if (!emailField) {
+          setFormStatus("Signup form configuration is incomplete. Please try again later.", false);
+          dropSubmit.disabled = false;
+          dropSubmit.textContent = "Send Me the 5 Details";
+          return;
+        }
+        var params = new URLSearchParams();
+        params.append(emailField, email);
+        if (sourceField) {
+          params.append(sourceField, "morepopcorn.com | five-hidden-details-weekly");
+        }
+        requestPromise = fetch(endpoint, {
+          method: "POST",
+          mode: "no-cors",
+          headers: {
+            "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8"
+          },
+          body: params.toString()
+        });
+      } else {
+        requestPromise = fetch(endpoint, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json"
+          },
+          body: JSON.stringify({
+            email: email,
+            list: "five-hidden-details-weekly",
+            source: "morepopcorn.com"
+          })
+        }).then(function (res) {
           if (!res.ok) {
             throw new Error("HTTP " + res.status);
           }
-          setFormStatus("Confirmed! Watch for 5 Hidden Details You Missed This Week on Sunday morning.", true);
+          return res;
+        });
+      }
+
+      requestPromise
+        .then(function () {
+          setFormStatus("You're in! Watch for 5 Hidden Details You Missed This Week on Sunday morning.", true);
           dropForm.reset();
         })
         .catch(function () {

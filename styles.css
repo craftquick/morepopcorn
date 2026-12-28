@@ -684,6 +684,26 @@ input {
   color: var(--gold-bright);
 }
 
+.flagship-thumb {
+  display: block;
+  margin: 0.85rem 0 0.75rem;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--border-gold-strong);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
+}
+
+.flagship-thumb img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  transition: transform 0.22s ease;
+}
+
+.flagship-thumb:hover img {
+  transform: scale(1.02);
+}
+
 .flagship-card h3 {
   margin: 0.45rem 0 0.5rem;
   font-size: clamp(1.2rem, 2vw, 1.55rem);

@@ -1,0 +1,1093 @@
+/* The More Popcorn Sunday Night Dossier - Editorial Field Guide Stylesheet
+   Extends ../styles.css design tokens and adds print-to-PDF booklet typography. */
+
+.dossier-page {
+  background:
+    radial-gradient(circle at 18% 0%, rgba(244, 200, 82, 0.14), transparent 38%),
+    radial-gradient(circle at 86% 12%, rgba(158, 27, 36, 0.18), transparent 36%),
+    radial-gradient(circle at 50% 60%, rgba(244, 200, 82, 0.05), transparent 50%),
+    var(--bg-obsidian);
+}
+
+.dossier-masthead {
+  position: relative;
+  padding: 3.4rem 0 2.6rem;
+  border-bottom: 1px solid var(--border-gold);
+}
+
+.dossier-sheet-frame {
+  position: relative;
+  padding: 2.3rem 2.4rem;
+  border-radius: var(--radius-lg);
+  background:
+    linear-gradient(145deg, rgba(158, 27, 36, 0.18), rgba(19, 17, 26, 0.96) 44%, rgba(12, 10, 17, 0.98)),
+    var(--bg-elevated);
+  border: 1px solid var(--border-gold-strong);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+
+.dossier-sheet-frame::before {
+  content: "";
+  position: absolute;
+  inset: 10px;
+  border: 1px solid rgba(244, 200, 82, 0.16);
+  border-radius: calc(var(--radius-lg) - 8px);
+  pointer-events: none;
+}
+
+.dossier-top-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1.35rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid rgba(244, 200, 82, 0.2);
+}
+
+.dossier-issue-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.36rem 0.85rem;
+  border-radius: 999px;
+  background: rgba(158, 27, 36, 0.28);
+  border: 1px solid var(--border-crimson);
+  color: #ffe3e4;
+  font-family: var(--font-serif);
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.dossier-edition-stamp {
+  font-family: var(--font-serif);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold-primary);
+}
+
+.dossier-hero-grid {
+  display: grid;
+  grid-template-columns: 1.35fr 0.85fr;
+  gap: 2rem;
+  align-items: start;
+}
+
+.dossier-hero-grid > * {
+  min-width: 0;
+}
+
+.dossier-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-weight: 800;
+  font-size: clamp(1.5rem, 3.6vw, 2.95rem);
+  line-height: 1.13;
+  letter-spacing: 0.01em;
+  color: var(--ink-primary);
+  overflow-wrap: break-word;
+}
+
+.dossier-title .gold-accent {
+  display: block;
+  margin-top: 0.28rem;
+  background: linear-gradient(120deg, var(--gold-bright), var(--gold-primary) 72%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.dossier-subtitle {
+  margin: 1rem 0 0;
+  max-width: 62ch;
+  font-size: 1rem;
+  color: var(--ink-muted);
+  line-height: 1.65;
+}
+
+.dossier-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  margin-top: 1.45rem;
+}
+
+.dossier-status-panel {
+  padding: 1.3rem 1.35rem;
+  border-radius: var(--radius-md);
+  background: rgba(9, 8, 12, 0.78);
+  border: 1px solid rgba(244, 200, 82, 0.24);
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  min-width: 0;
+}
+
+.dossier-status-panel h2 {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 0.92rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold-bright);
+}
+
+.dossier-stat-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.dossier-stat-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-size: 0.85rem;
+  color: var(--ink-muted);
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid rgba(245, 242, 235, 0.08);
+}
+
+.dossier-stat-list li:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.dossier-stat-list strong {
+  color: var(--ink-primary);
+  font-weight: 700;
+  text-align: right;
+}
+
+.watchlist-progress-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  padding-top: 0.25rem;
+}
+
+.watchlist-progress-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--gold-primary);
+}
+
+.watchlist-progress-track {
+  width: 100%;
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(245, 242, 235, 0.1);
+  overflow: hidden;
+}
+
+.watchlist-progress-fill {
+  width: 0%;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--crimson-bright), var(--gold-primary), var(--gold-bright));
+  transition: width 0.25s ease;
+}
+
+/* Sticky Section Jump Bar */
+.dossier-toc-bar {
+  position: sticky;
+  top: 70px;
+  z-index: 30;
+  background: rgba(9, 8, 12, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(244, 200, 82, 0.16);
+}
+
+.dossier-toc-inner {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  overflow-x: auto;
+  padding: 0.75rem 0;
+  scrollbar-width: none;
+}
+
+.dossier-toc-inner::-webkit-scrollbar {
+  display: none;
+}
+
+.toc-pill {
+  flex: 0 0 auto;
+  padding: 0.44rem 0.85rem;
+  border-radius: 999px;
+  border: 1px solid rgba(244, 200, 82, 0.24);
+  background: var(--bg-elevated);
+  color: var(--ink-muted);
+  font-size: 0.78rem;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: border-color 0.16s ease, color 0.16s ease, background-color 0.16s ease;
+}
+
+.toc-pill:hover {
+  border-color: var(--gold-bright);
+  color: var(--gold-bright);
+  background: rgba(244, 200, 82, 0.1);
+}
+
+/* Section I: Book-vs-Screen Restored Ledger */
+.ledger-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.15rem;
+}
+
+.ledger-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.85rem;
+  padding: 1.35rem 1.4rem;
+  border-radius: var(--radius-md);
+  background: var(--bg-elevated);
+  border: 1px solid rgba(244, 200, 82, 0.2);
+  transition: border-color 0.18s ease, transform 0.18s ease;
+}
+
+.ledger-card:hover {
+  border-color: var(--border-gold-strong);
+  transform: translateY(-2px);
+}
+
+.ledger-card.is-hidden {
+  display: none;
+}
+
+.ledger-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+}
+
+.ledger-num {
+  font-family: var(--font-serif);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold-primary);
+}
+
+.ledger-ep-pill {
+  padding: 0.22rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  background: rgba(244, 200, 82, 0.12);
+  border: 1px solid rgba(244, 200, 82, 0.3);
+  color: var(--gold-bright);
+}
+
+.ledger-ep-pill.is-seed {
+  background: rgba(158, 27, 36, 0.24);
+  border-color: var(--border-crimson);
+  color: #ffd7d8;
+}
+
+.ledger-card h3 {
+  margin: 0.45rem 0 0.55rem;
+  font-size: 1.06rem;
+  font-weight: 800;
+  line-height: 1.3;
+  color: var(--ink-primary);
+}
+
+.ledger-compare {
+  display: grid;
+  gap: 0.55rem;
+}
+
+.ledger-row {
+  padding: 0.65rem 0.8rem;
+  border-radius: var(--radius-sm);
+  background: rgba(9, 8, 12, 0.62);
+  border-left: 3px solid rgba(245, 242, 235, 0.2);
+  font-size: 0.86rem;
+  color: var(--ink-muted);
+  line-height: 1.5;
+}
+
+.ledger-row.is-hbo {
+  border-left-color: var(--gold-primary);
+  background: rgba(244, 200, 82, 0.06);
+  color: var(--ink-primary);
+}
+
+.ledger-row-label {
+  display: block;
+  margin-bottom: 0.16rem;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-subtle);
+}
+
+.ledger-row.is-hbo .ledger-row-label {
+  color: var(--gold-primary);
+}
+
+.ledger-payoff {
+  margin: 0;
+  padding-top: 0.65rem;
+  border-top: 1px solid rgba(245, 242, 235, 0.08);
+  font-size: 0.83rem;
+  color: var(--ink-muted);
+}
+
+.ledger-payoff strong {
+  color: var(--gold-bright);
+}
+
+/* Section II: The One Poisoned Word Architecture */
+.echo-chain {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.05rem;
+}
+
+.echo-step {
+  padding: 1.25rem;
+  border-radius: var(--radius-md);
+  background: var(--bg-elevated);
+  border: 1px solid rgba(244, 200, 82, 0.22);
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.echo-step-index {
+  font-family: var(--font-serif);
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold-primary);
+}
+
+.echo-step h3 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.echo-quote {
+  margin: 0;
+  padding: 0.65rem 0.85rem;
+  border-radius: var(--radius-sm);
+  background: rgba(9, 8, 12, 0.75);
+  border-left: 3px solid var(--crimson-bright);
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+  font-size: 0.9rem;
+  color: #fff3da;
+  line-height: 1.48;
+}
+
+.echo-step p:last-child {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--ink-muted);
+}
+
+.mirror-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.05rem;
+  margin-top: 1.35rem;
+}
+
+.mirror-card {
+  padding: 1.25rem;
+  border-radius: var(--radius-md);
+  background: linear-gradient(155deg, rgba(158, 27, 36, 0.16), var(--bg-elevated) 62%);
+  border: 1px solid rgba(255, 89, 94, 0.28);
+}
+
+.mirror-card h3 {
+  margin: 0.35rem 0 0.45rem;
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  color: var(--gold-bright);
+}
+
+.mirror-card p {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--ink-muted);
+}
+
+/* Section III: Alchemical Initiation Map */
+.attribution-box {
+  padding: 1.45rem 1.65rem;
+  margin-bottom: 1.75rem;
+  border-radius: var(--radius-md);
+  background:
+    linear-gradient(135deg, rgba(244, 200, 82, 0.12), rgba(19, 17, 26, 0.94) 55%),
+    var(--bg-elevated);
+  border: 1px solid var(--border-gold-strong);
+}
+
+.attribution-box blockquote {
+  margin: 0.55rem 0 0.7rem;
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+  font-size: 1.06rem;
+  color: var(--ink-primary);
+  line-height: 1.55;
+}
+
+.attribution-box p {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--ink-muted);
+}
+
+.stages-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.stage-card {
+  padding: 1.5rem;
+  border-radius: var(--radius-lg);
+  background: var(--bg-elevated);
+  border: 1px solid rgba(244, 200, 82, 0.24);
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.stage-card.is-nigredo {
+  background: linear-gradient(165deg, rgba(38, 34, 52, 0.65), var(--bg-elevated) 55%);
+  border-color: rgba(184, 178, 166, 0.36);
+}
+
+.stage-card.is-albedo {
+  background: linear-gradient(165deg, rgba(226, 236, 255, 0.1), var(--bg-elevated) 55%);
+  border-color: rgba(212, 224, 245, 0.42);
+}
+
+.stage-card.is-rubedo {
+  background: linear-gradient(165deg, rgba(158, 27, 36, 0.28), var(--bg-elevated) 55%);
+  border-color: rgba(244, 200, 82, 0.56);
+}
+
+.stage-eyebrow {
+  font-family: var(--font-serif);
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold-primary);
+}
+
+.stage-card h3 {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.38rem;
+  color: var(--ink-primary);
+}
+
+.stage-meaning {
+  margin: 0;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--gold-bright);
+}
+
+.stage-card ul {
+  margin: 0;
+  padding-left: 1.1rem;
+  display: grid;
+  gap: 0.48rem;
+  font-size: 0.86rem;
+  color: var(--ink-muted);
+}
+
+.stage-card li strong {
+  color: var(--ink-primary);
+}
+
+/* Rubeus vs Albus Matrix */
+.polarity-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.35rem;
+  margin-top: 1.8rem;
+}
+
+.polarity-card {
+  padding: 1.65rem;
+  border-radius: var(--radius-lg);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-gold);
+  box-shadow: var(--shadow-card);
+}
+
+.polarity-card.is-rubeus {
+  background:
+    radial-gradient(circle at top right, rgba(255, 89, 94, 0.18), transparent 55%),
+    var(--bg-elevated);
+  border-color: rgba(255, 89, 94, 0.46);
+}
+
+.polarity-card.is-albus {
+  background:
+    radial-gradient(circle at top right, rgba(212, 224, 245, 0.14), transparent 55%),
+    var(--bg-elevated);
+  border-color: rgba(212, 224, 245, 0.36);
+}
+
+.polarity-card h3 {
+  margin: 0.35rem 0 0.5rem;
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  color: var(--ink-primary);
+}
+
+.polarity-card .polarity-thesis {
+  margin: 0 0 1rem;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--gold-bright);
+}
+
+.polarity-card ul {
+  margin: 0;
+  padding-left: 1.15rem;
+  display: grid;
+  gap: 0.5rem;
+  font-size: 0.87rem;
+  color: var(--ink-muted);
+}
+
+.polarity-card li strong {
+  color: var(--ink-primary);
+}
+
+.polarity-synthesis {
+  margin-top: 1.25rem;
+  padding: 1.2rem 1.45rem;
+  border-radius: var(--radius-md);
+  background: rgba(9, 8, 12, 0.78);
+  border: 1px solid var(--border-gold-strong);
+  font-size: 0.93rem;
+  color: var(--ink-primary);
+}
+
+.polarity-synthesis strong {
+  color: var(--gold-bright);
+}
+
+/* Four Elemental Houses */
+.houses-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.05rem;
+  margin-top: 1.65rem;
+}
+
+.house-card {
+  padding: 1.3rem;
+  border-radius: var(--radius-md);
+  background: var(--bg-elevated);
+  border: 1px solid rgba(244, 200, 82, 0.22);
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.house-card.is-fire {
+  border-top: 3px solid #ff595e;
+}
+
+.house-card.is-water {
+  border-top: 3px solid #3eb489;
+}
+
+.house-card.is-earth {
+  border-top: 3px solid #f4c852;
+}
+
+.house-card.is-air {
+  border-top: 3px solid #7aa7ff;
+}
+
+.house-element {
+  font-family: var(--font-serif);
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold-primary);
+}
+
+.house-card h3 {
+  margin: 0;
+  font-size: 1.12rem;
+  font-weight: 900;
+}
+
+.house-card p {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--ink-muted);
+}
+
+/* Section IV: Sunday Night Episode 3 Live Watchlist */
+.watchlist-panel {
+  padding: 1.85rem;
+  border-radius: var(--radius-lg);
+  background:
+    linear-gradient(145deg, rgba(158, 27, 36, 0.16), var(--bg-elevated) 48%),
+    var(--bg-elevated);
+  border: 1px solid var(--border-gold-strong);
+  box-shadow: var(--shadow-card);
+}
+
+.watchlist-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  margin-bottom: 1.25rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid rgba(244, 200, 82, 0.18);
+}
+
+.watchlist-items {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.watch-item {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.95rem;
+  align-items: start;
+  padding: 1.05rem 1.15rem;
+  border-radius: var(--radius-md);
+  background: rgba(9, 8, 12, 0.72);
+  border: 1px solid rgba(244, 200, 82, 0.18);
+  cursor: pointer;
+  transition: border-color 0.16s ease, background-color 0.16s ease;
+}
+
+.watch-item:hover {
+  border-color: var(--gold-primary);
+  background: rgba(244, 200, 82, 0.06);
+}
+
+.watch-item.is-checked {
+  border-color: var(--gold-bright);
+  background: rgba(244, 200, 82, 0.09);
+}
+
+.watch-item input[type="checkbox"] {
+  width: 22px;
+  height: 22px;
+  margin: 0.15rem 0 0;
+  accent-color: var(--gold-primary);
+  cursor: pointer;
+}
+
+.watch-item-title {
+  display: block;
+  font-size: 0.98rem;
+  font-weight: 800;
+  color: var(--ink-primary);
+  margin-bottom: 0.28rem;
+}
+
+.watch-item.is-checked .watch-item-title {
+  color: var(--gold-bright);
+}
+
+.watch-item-desc {
+  display: block;
+  font-size: 0.86rem;
+  color: var(--ink-muted);
+  line-height: 1.52;
+}
+
+.watch-item-tag {
+  display: inline-block;
+  margin-top: 0.45rem;
+  padding: 0.18rem 0.55rem;
+  border-radius: 6px;
+  background: rgba(158, 27, 36, 0.26);
+  border: 1px solid rgba(255, 89, 94, 0.36);
+  color: #ffd7d8;
+  font-size: 0.71rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* Section V: Companion Essays Grid */
+.companion-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.35rem;
+}
+
+/* Print-only Masthead Footer */
+.print-only-footer {
+  display: none;
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 1060px) {
+  .dossier-hero-grid,
+  .stages-grid,
+  .polarity-grid,
+  .echo-chain,
+  .mirror-strip,
+  .companion-grid {
+    grid-template-columns: 1fr;
+  }
+  .houses-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 820px) {
+  .ledger-grid {
+    grid-template-columns: 1fr;
+  }
+  .dossier-sheet-frame {
+    padding: 1.5rem 1.25rem;
+  }
+  .dossier-toc-bar {
+    top: 70px;
+  }
+}
+
+@media (max-width: 560px) {
+  .houses-grid {
+    grid-template-columns: 1fr;
+  }
+  .watchlist-panel {
+    padding: 1.25rem;
+  }
+  .dossier-toolbar .btn-gold,
+  .dossier-toolbar .btn-outline {
+    width: 100%;
+  }
+}
+
+/* ==========================================================================
+   PRINT-TO-PDF FOLIO FIELD GUIDE EDITION (@media print)
+   Transforms dark obsidian screen theme into a crisp, ink-efficient ivory
+   and burnished-gold editorial field guide booklet.
+   ========================================================================== */
+@media print {
+  @page {
+    size: letter portrait;
+    margin: 0.48in 0.5in;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+
+  html,
+  body,
+  .dossier-page {
+    background: #ffffff !important;
+    color: #16141a !important;
+    font-size: 9.4pt !important;
+    line-height: 1.42 !important;
+  }
+
+  .site-header,
+  .dossier-toc-bar,
+  .dossier-toolbar,
+  .filter-bar,
+  .no-print,
+  #dossier-capture,
+  .site-footer {
+    display: none !important;
+  }
+
+  .container {
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+  }
+
+  .section,
+  .section-alt,
+  .dossier-masthead {
+    padding: 0.25rem 0 0.65rem !important;
+    background: transparent !important;
+    border: 0 !important;
+  }
+
+  .section-head,
+  .section-title,
+  h2,
+  h3 {
+    break-after: avoid !important;
+    page-break-after: avoid !important;
+  }
+
+  .section-head {
+    margin-bottom: 0.85rem !important;
+  }
+
+  .section-title {
+    font-size: 15.5pt !important;
+  }
+
+  .dossier-sheet-frame {
+    padding: 0.95rem 1.15rem !important;
+    background: #faf7f0 !important;
+    border: 1.5pt solid #8c6a1b !important;
+    border-radius: 6pt !important;
+  }
+
+  .dossier-sheet-frame::before {
+    border-color: rgba(140, 106, 27, 0.35) !important;
+  }
+
+  .dossier-hero-grid {
+    grid-template-columns: 1.45fr 0.72fr !important;
+    gap: 0.9rem !important;
+  }
+
+  .dossier-title {
+    font-size: 18pt !important;
+    color: #141218 !important;
+  }
+
+  .dossier-title .gold-accent {
+    background: none !important;
+    -webkit-background-clip: initial !important;
+    background-clip: initial !important;
+    color: #7d151d !important;
+  }
+
+  .dossier-subtitle,
+  .section-lead,
+  .ledger-row,
+  .ledger-payoff,
+  .echo-step p,
+  .mirror-card p,
+  .attribution-box p,
+  .stage-card ul,
+  .polarity-card ul,
+  .house-card p,
+  .watch-item-desc,
+  .dossier-stat-list li {
+    color: #2f2b36 !important;
+  }
+
+  .attribution-box blockquote {
+    color: #141218 !important;
+    font-size: 10.5pt !important;
+    margin: 0.35rem 0 0.5rem !important;
+  }
+
+  .section-kicker,
+  .dossier-edition-stamp,
+  .ledger-num,
+  .echo-step-index,
+  .stage-eyebrow,
+  .house-element,
+  .ledger-row.is-hbo .ledger-row-label {
+    color: #8c6a1b !important;
+  }
+
+  .dossier-issue-tag,
+  .ledger-ep-pill,
+  .watch-item-tag {
+    background: #f5ecdc !important;
+    border-color: #8c6a1b !important;
+    color: #7d151d !important;
+  }
+
+  .section-title,
+  .ledger-card h3,
+  .echo-step h3,
+  .stage-card h3,
+  .polarity-card h3,
+  .house-card h3,
+  .watch-item-title,
+  .dossier-status-panel h2,
+  .dossier-stat-list strong,
+  .ledger-row.is-hbo,
+  .stage-card li strong,
+  .polarity-card li strong,
+  .polarity-synthesis {
+    color: #141218 !important;
+  }
+
+  .mirror-card h3,
+  .stage-meaning,
+  .polarity-card .polarity-thesis,
+  .ledger-payoff strong,
+  .polarity-synthesis strong {
+    color: #7d151d !important;
+  }
+
+  .dossier-status-panel,
+  .ledger-card,
+  .echo-step,
+  .mirror-card,
+  .attribution-box,
+  .stage-card,
+  .polarity-card,
+  .polarity-synthesis,
+  .house-card,
+  .watch-item {
+    background: #ffffff !important;
+    border: 1pt solid #c9b583 !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  .watchlist-panel {
+    background: #ffffff !important;
+    border: 1pt solid #c9b583 !important;
+    padding: 0.55rem 0.78rem !important;
+  }
+
+  .ledger-card.is-hidden {
+    display: flex !important;
+  }
+
+  .ledger-card {
+    padding: 0.8rem 0.9rem !important;
+    gap: 0.5rem !important;
+  }
+
+  .ledger-row,
+  .echo-quote {
+    background: #faf7f0 !important;
+    color: #201c26 !important;
+    padding: 0.45rem 0.6rem !important;
+  }
+
+  .ledger-grid,
+  .polarity-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 0.55rem !important;
+  }
+
+  .echo-chain,
+  .mirror-strip,
+  .stages-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 0.55rem !important;
+  }
+
+  .stage-card,
+  .polarity-card,
+  .house-card,
+  .echo-step,
+  .mirror-card {
+    padding: 0.85rem 0.95rem !important;
+  }
+
+  .attribution-box {
+    padding: 0.85rem 1rem !important;
+    margin-bottom: 0.9rem !important;
+  }
+
+  .houses-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 0.5rem !important;
+  }
+
+  #rubeus-vs-albus {
+    break-before: page !important;
+    page-break-before: always !important;
+    padding-top: 0.25rem !important;
+  }
+
+  #four-elements {
+    padding-top: 1.1rem !important;
+  }
+
+  .watchlist-controls {
+    margin-bottom: 0.42rem !important;
+    padding-bottom: 0.38rem !important;
+  }
+
+  .watchlist-items {
+    gap: 0.36rem !important;
+  }
+
+  .watch-item {
+    padding: 0.4rem 0.6rem !important;
+    gap: 0.6rem !important;
+  }
+
+  .watch-item-title {
+    font-size: 9.2pt !important;
+    margin-bottom: 0.1rem !important;
+  }
+
+  .watch-item-desc {
+    font-size: 8.3pt !important;
+    line-height: 1.32 !important;
+  }
+
+  .watch-item-tag {
+    margin-top: 0.2rem !important;
+    font-size: 6.6pt !important;
+  }
+
+  .watch-item input[type="checkbox"] {
+    width: 12pt !important;
+    height: 12pt !important;
+  }
+
+  .print-break-before {
+    break-before: page !important;
+    page-break-before: always !important;
+  }
+
+  .print-only-footer {
+    display: block !important;
+    margin-top: 0.4rem;
+    padding-top: 0.35rem;
+    border-top: 1pt solid #8c6a1b;
+    font-family: var(--font-serif);
+    font-size: 7.8pt;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #5d4a1b !important;
+    text-align: center;
+  }
+}

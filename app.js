@@ -149,75 +149,126 @@
     });
   }
 
-  // 5 Hidden Details You Missed This Week email capture (strictly standalone for More Popcorn)
-  var dropForm = document.getElementById("sunday-drop-form");
-  var dropEmail = document.getElementById("sunday-drop-email");
-  var dropStatus = document.getElementById("sunday-drop-status");
-  var dropSubmit = document.getElementById("sunday-drop-submit");
+  // The Sunday Night Dossier email capture (strictly standalone for More Popcorn)
+  // Supports live Google Forms collector out-of-the-box plus 1-line Formspree / JSON ESP hooks.
   var EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  var JOINED_KEY = "mp_sunday_dossier_joined_v1";
 
-  function setFormStatus(message, isSuccess) {
-    if (!dropStatus) {
+  function setStatus(statusEl, message, state) {
+    if (!statusEl) {
       return;
     }
-    dropStatus.textContent = message;
-    dropStatus.classList.toggle("is-success", Boolean(isSuccess));
-    dropStatus.classList.toggle("is-error", !isSuccess);
+    statusEl.textContent = message;
+    statusEl.classList.toggle("is-success", state === "success");
+    statusEl.classList.toggle("is-error", state === "error");
+    statusEl.classList.toggle("is-pending", state === "pending");
   }
 
-  if (dropForm && dropEmail && dropSubmit) {
-    var configuredEndpoint = (dropForm.getAttribute("data-endpoint") || "").trim();
-    if (!configuredEndpoint) {
-      dropEmail.disabled = true;
-      dropSubmit.disabled = true;
-      dropForm.classList.add("is-unconfigured");
+  function revealUnlock(form) {
+    var unlockEl = form.querySelector(".js-dossier-unlock");
+    if (unlockEl) {
+      unlockEl.hidden = false;
+    }
+  }
+
+  function markJoinedLocally() {
+    try {
+      window.localStorage.setItem(JOINED_KEY, "true");
+    } catch (e) {
+      // Ignore storage restrictions in private browsing
+    }
+  }
+
+  function isJoinedLocally() {
+    try {
+      return window.localStorage.getItem(JOINED_KEY) === "true";
+    } catch (e) {
+      return false;
+    }
+  }
+
+  var dossierForms = document.querySelectorAll(".js-dossier-form");
+  var alreadyJoined = isJoinedLocally();
+
+  dossierForms.forEach(function (form) {
+    var emailInput = form.querySelector('input[type="email"]');
+    var submitBtn = form.querySelector(".js-dossier-submit");
+    var statusEl = form.querySelector(".js-dossier-status");
+    var defaultCta = form.getAttribute("data-default-cta") || (submitBtn ? submitBtn.textContent.trim() : "Join Dossier");
+    var configuredEndpoint = (form.getAttribute("data-endpoint") || "").trim();
+
+    if (alreadyJoined) {
+      revealUnlock(form);
     }
 
-    dropForm.addEventListener("submit", function (event) {
-      event.preventDefault();
+    if (!configuredEndpoint) {
+      if (emailInput) {
+        emailInput.disabled = true;
+      }
+      if (submitBtn) {
+        submitBtn.disabled = true;
+      }
+      form.classList.add("is-unconfigured");
+      revealUnlock(form);
+      setStatus(
+        statusEl,
+        "Email signup is awaiting provider endpoint configuration. You can open and print Issue 01 free below.",
+        "pending"
+      );
+    }
 
-      var endpoint = (dropForm.getAttribute("data-endpoint") || "").trim();
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+      if (!emailInput || !submitBtn) {
+        return;
+      }
+
+      var endpoint = (form.getAttribute("data-endpoint") || "").trim();
       if (!endpoint) {
-        setFormStatus(
-          "Live email signup is awaiting dedicated More Popcorn newsletter endpoint activation. Follow @WatchMorePopcorn for weekly drops.",
-          false
+        revealUnlock(form);
+        setStatus(
+          statusEl,
+          "Email signup is currently unconfigured. Open the free Issue 01 Field Guide directly below.",
+          "pending"
         );
         return;
       }
 
-      var honeypot = dropForm.querySelector('input[name="website"]');
+      var honeypot = form.querySelector('input[name="website"]');
       if (honeypot && honeypot.value.trim() !== "") {
-        setFormStatus("Could not process submission.", false);
-        dropForm.reset();
+        setStatus(statusEl, "Could not process submission.", "error");
+        form.reset();
         return;
       }
 
-      var email = dropEmail.value.trim().toLowerCase();
+      var email = emailInput.value.trim().toLowerCase();
       if (!EMAIL_REGEX.test(email)) {
-        setFormStatus("Please enter a valid email address to join 5 Hidden Details You Missed This Week.", false);
-        dropEmail.focus();
+        setStatus(statusEl, "Please enter a valid email address to join The Sunday Night Dossier.", "error");
+        emailInput.focus();
         return;
       }
 
-      dropSubmit.disabled = true;
-      dropSubmit.textContent = "Joining...";
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Joining...";
 
-      var provider = (dropForm.getAttribute("data-provider") || "json").trim().toLowerCase();
+      var provider = (form.getAttribute("data-provider") || "json").trim().toLowerCase();
+      var sourceTag = (form.getAttribute("data-source-value") || "morepopcorn.com | sunday-night-dossier").trim();
       var requestPromise;
 
       if (provider === "google-forms") {
-        var emailField = (dropForm.getAttribute("data-email-field") || "").trim();
-        var sourceField = (dropForm.getAttribute("data-source-field") || "").trim();
+        var emailField = (form.getAttribute("data-email-field") || "").trim();
+        var sourceField = (form.getAttribute("data-source-field") || "").trim();
         if (!emailField) {
-          setFormStatus("Signup form configuration is incomplete. Please try again later.", false);
-          dropSubmit.disabled = false;
-          dropSubmit.textContent = "Send Me the 5 Details";
+          setStatus(statusEl, "Signup form configuration is incomplete. Open the Field Guide directly below.", "error");
+          revealUnlock(form);
+          submitBtn.disabled = false;
+          submitBtn.textContent = defaultCta;
           return;
         }
         var params = new URLSearchParams();
         params.append(emailField, email);
         if (sourceField) {
-          params.append(sourceField, "morepopcorn.com | five-hidden-details-weekly");
+          params.append(sourceField, sourceTag);
         }
         requestPromise = fetch(endpoint, {
           method: "POST",
@@ -226,6 +277,24 @@
             "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8"
           },
           body: params.toString()
+        });
+      } else if (provider === "formspree") {
+        requestPromise = fetch(endpoint, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json"
+          },
+          body: JSON.stringify({
+            email: email,
+            source: sourceTag,
+            list: "sunday-night-dossier"
+          })
+        }).then(function (res) {
+          if (!res.ok) {
+            throw new Error("HTTP " + res.status);
+          }
+          return res;
         });
       } else {
         requestPromise = fetch(endpoint, {
@@ -236,8 +305,8 @@
           },
           body: JSON.stringify({
             email: email,
-            list: "five-hidden-details-weekly",
-            source: "morepopcorn.com"
+            list: "sunday-night-dossier",
+            source: sourceTag
           })
         }).then(function (res) {
           if (!res.ok) {
@@ -249,16 +318,27 @@
 
       requestPromise
         .then(function () {
-          setFormStatus("You're in! Watch for 5 Hidden Details You Missed This Week on Sunday morning.", true);
-          dropForm.reset();
+          markJoinedLocally();
+          revealUnlock(form);
+          var hasUnlock = Boolean(form.querySelector(".js-dossier-unlock"));
+          var confirmMsg = hasUnlock
+            ? "You're on The Sunday Night Dossier list! Open and print your Episodes 1 & 2 Field Guide below, and watch for Episode 3's dispatch after Sunday night."
+            : "You're on The Sunday Night Dossier list! Bookmark this page for Sunday night and watch for Issue 02 after Episode 3 airs.";
+          setStatus(statusEl, confirmMsg, "success");
+          form.reset();
         })
         .catch(function () {
-          setFormStatus("Could not reach the signup service right now. Please try again shortly.", false);
+          revealUnlock(form);
+          setStatus(
+            statusEl,
+            "Could not reach the signup service right now. You can still open Issue 01 below and try again shortly.",
+            "error"
+          );
         })
         .finally(function () {
-          dropSubmit.disabled = false;
-          dropSubmit.textContent = "Send Me the 5 Details";
+          submitBtn.disabled = false;
+          submitBtn.textContent = defaultCta;
         });
     });
-  }
+  });
 })();

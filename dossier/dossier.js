@@ -19,8 +19,11 @@
     });
   });
 
-  // Episode 3 Sunday Night Watchlist persistence
-  var STORAGE_KEY = "mp_ep3_watchlist_v1";
+  // Per-issue interactive watchlist persistence (preserves Issue 01 legacy key)
+  var pathKey = window.location.pathname.replace(/[^a-z0-9]/gi, "_").toLowerCase();
+  var STORAGE_KEY = pathKey.indexOf("hbo_harry_potter_season_1") !== -1
+    ? "mp_ep3_watchlist_v1"
+    : "mp_watchlist_" + pathKey;
   var checkboxes = document.querySelectorAll(".js-watch-check");
   var progressCountEl = document.getElementById("watchlist-progress-count");
   var progressFillEl = document.getElementById("watchlist-progress-fill");
@@ -109,7 +112,7 @@
   var copyBtn = document.getElementById("copy-dossier-link");
   if (copyBtn) {
     copyBtn.addEventListener("click", function () {
-      var canonicalUrl = "https://morepopcorn.com/dossier/hbo-harry-potter-season-1.html";
+      var canonicalUrl = window.location.href.split("#")[0];
       var originalText = copyBtn.textContent;
       function confirmCopied() {
         copyBtn.textContent = "Dossier Link Copied";
